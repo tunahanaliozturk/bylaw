@@ -63,7 +63,7 @@ runs:
   using: composite
   steps:
     # Pinned by commit: this action holds an API key and a write token.
-    - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
     - name: Review the pull request
       id: review
       # A closed pull request has nothing left to review; its outcomes are recorded below instead.
@@ -159,7 +159,7 @@ runs:
     # the github-pages environment deploys from the default branch only, so run this on a schedule.
     - name: Stage the report for GitHub Pages
       if: ${{ steps.report.outputs.dir != '' && inputs.report == 'pages' && !github.event.pull_request }}
-      uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
       with:
         path: ${{ steps.report.outputs.dir }}
     - name: Publish the report to GitHub Pages
